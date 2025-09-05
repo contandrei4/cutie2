@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Pill Dispenser Control</title>
+</head>
+<body>
+  <h1>Control Pill Dispenser</h1>
+
+  <label>Cutie:
+    <select id="cutie">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select>
+  </label>
+  <br><br>
+
+  <label>Ora (HHMM):
+    <input type="text" id="ora" placeholder="ex: 1200">
+  </label>
+  <br><br>
+
+  <button onclick="trimiteComanda()">Trimite Comanda</button>
+
+  <p id="status"></p>
+
+  <script>
+    const serverIP = "192.168.100.39"; // Schimbă cu IP-ul dispozitivului tău R4 WiFi
+
+    function trimiteComanda() {
+      const cutie = document.getElementById("cutie").value;
+      const ora = document.getElementById("ora").value;
+
+      const url = `http://${serverIP}/set?cutie=${cutie}&ora=${ora}`;
+      document.getElementById("status").innerText = "Trimitem comanda...";
+
+      fetch(url)
+        .then(response => response.text())
+        .then(text => {
+          document.getElementById("status").innerText = "Răspuns: " + text;
+        })
+        .catch(err => {
+          document.getElementById("status").innerText = "Eroare: " + err;
+        });
+    }
+  </script>
+</body>
+</html>
