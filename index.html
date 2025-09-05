@@ -26,13 +26,14 @@
   <p id="status"></p>
 
   <script>
-    const serverIP = "192.168.100.39"; // Schimbă cu IP-ul dispozitivului tău R4 WiFi
+    // Înlocuiește cu IP-ul public al rețelei tale + port forwarding 8080
+    const serverIP = "http://86.126.173.68:8080";
 
     function trimiteComanda() {
       const cutie = document.getElementById("cutie").value;
       const ora = document.getElementById("ora").value;
 
-      const url = `http://${serverIP}/set?cutie=${cutie}&ora=${ora}`;
+      const url = `${serverIP}/set?cutie=${cutie}&ora=${ora}`;
       document.getElementById("status").innerText = "Trimitem comanda...";
 
       fetch(url)
